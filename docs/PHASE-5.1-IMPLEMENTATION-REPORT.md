@@ -180,8 +180,9 @@ VERIFIED, 1.82 FPS under software rendering).
 ## 6. Commit
 
 - Repo: https://github.com/ergeargwer/cycling-chase-game-v3, branch `main`.
-- Phase 5.1 commit: (pushed to `origin/main` by the coordinator; hash recorded
-  in the goal log).
+- Phase 5.1 commit: `6e9b2d3` ("Phase 5.1: GitHub Pages & Web Bluetooth
+  Integration"), pushed to `origin/main` 2026-12-11; repo now has 313 tracked
+  files.
 - Files added: `docs/PHASE-5.1-IMPLEMENTATION-PLAN.md`,
   `docs/PHASE-5.1-IMPLEMENTATION-REPORT.md`,
   `docs/WEB-BLUETOOTH-ARCHITECTURE.md`,
