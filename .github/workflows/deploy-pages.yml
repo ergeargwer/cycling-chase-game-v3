@@ -1,0 +1,69 @@
+# Cycling Chase Game v3 — GitHub Pages deployment.
+#
+# MANUAL STEP (one time, required): GitHub Pages must be enabled for this
+# repo before the first run can publish anything:
+#   Repo Settings → Pages → "Build and deployment" → Source: "GitHub Actions".
+# Until that is set, the deploy job fails with a Pages-not-configured error
+# and no site is published. The workflow itself cannot enable Pages.
+#
+# What this does: on every push to main (and on manual dispatch) it installs
+# dependencies, runs the unit tests and the typecheck, builds the web bundle
+# with the Pages base path, and deploys dist/ to GitHub Pages.
+# NOTE: package-lock.json is NOT tracked in this repo, so `npm ci` cannot be
+# used here — `npm install` resolves and installs from package.json.
+# Live site (after the first green run with Pages enabled):
+#   https://ergeargwer.github.io/cycling-chase-game-v3/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Build web bundle (GitHub Pages base path)
+        run: VITE_BASE=/cycling-chase-game-v3/ npm run build:web
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

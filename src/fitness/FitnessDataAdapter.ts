@@ -7,7 +7,7 @@
 // fallback follows the sim generator, not the last BLE value.
 // No resistance/grade control and no ERG writes are performed here.
 import { EventBus } from '../core/EventBus';
-import { BleBridge, type BleBridgeAPI } from './BleBridge';
+import { BleBridge, type BleBridgeAPI, hasBleBridge } from './BleBridge';
 import { FitnessSimulator } from './FitnessSimulator';
 import { STALE_AFTER_MS, clampFitnessSample, isStale, snapshotSpeedKmh, type FitnessSnapshot, type FitnessSource } from './FitnessState';
 
@@ -78,6 +78,16 @@ export class FitnessDataAdapter {
 
   get isBleConnected(): boolean {
     return this.bleConnected;
+  }
+
+  /**
+   * Phase 5.1: which transport the active bridge uses. A BleAdapterBridge
+   * reports its adapter kind ('electron' | 'web-bluetooth'); the legacy
+   * Electron preload bridge reports 'electron'; anything else (mock, no
+   * bridge) is 'simulation'. The HUD derives its source pill from this.
+   */
+  get bleTransportKind(): 'electron' | 'web-bluetooth' | 'simulation' {
+    return this.bridge.transportKind ?? (hasBleBridge() ? 'electron' : 'simulation');
   }
 
   get deviceName(): string {
@@ -168,10 +178,18 @@ export class FitnessDataAdapter {
   /** Advance the simulator; call once per frame with the frame delta. */
   update(dtSec: number): void {
     if (this.destroyed) return;
-    this.simAccumulatorSec += dtSec;
-    while (this.simAccumulatorSec >= 1) {
-      this.simAccumulatorSec -= 1;
-      this.lastSim = this.simulator.next(this.targetPower);
+    // Phase 5.1 guard — live and simulated data converge here: while a live
+    // BLE source is connected AND fresh, simulator ticks are skipped, so sim
+    // output can never advance underneath (or overwrite) live BLE data.
+    // The stale check below still runs every frame, so a dead link falls
+    // back to simulation and the sim resumes from where it froze.
+    const liveBle = this.source === 'ble' && !isStale(this.lastBleTimestamp, this.now());
+    if (!liveBle) {
+      this.simAccumulatorSec += dtSec;
+      while (this.simAccumulatorSec >= 1) {
+        this.simAccumulatorSec -= 1;
+        this.lastSim = this.simulator.next(this.targetPower);
+      }
     }
     // Stale detection for the BLE source.
     if (this.source === 'ble' && isStale(this.lastBleTimestamp, this.now())) {
@@ -245,6 +263,13 @@ export class FitnessDataAdapter {
       } catch {
         // Best effort during teardown.
       }
+    }
+    // Phase 5.1: release an owned adapter (BleAdapterBridge.dispose), if
+    // the bridge has one. Best effort — teardown must never throw.
+    try {
+      this.bridge.dispose?.();
+    } catch {
+      // Best effort during teardown.
     }
   }
 }

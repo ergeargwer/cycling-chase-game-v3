@@ -13,6 +13,15 @@ export default defineConfig({
     target: 'es2022',
     outDir: path.resolve(__dirname, 'dist'),
     emptyOutDir: true,
+    // Phase 5.1: second entry for the BLE test page. The main game entry
+    // is unchanged; ble-test.html is a standalone dev/test page that shares
+    // the same styles and base path.
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'src/renderer/index.html'),
+        'ble-test': path.resolve(__dirname, 'src/renderer/ble-test.html'),
+      },
+    },
   },
   server: {
     port: 5173,

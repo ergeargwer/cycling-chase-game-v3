@@ -15,11 +15,18 @@ export interface HudCallbacks {
   onEnvironmentChange: (environmentId: string) => void;
 }
 
+export type HudConnectionStatus = 'connected' | 'disconnected' | 'connecting' | 'stale';
+
 export class HUDManager {
   private readonly root: HTMLElement;
   private readonly els: Record<string, HTMLElement> = {};
   private readonly lastText: Record<string, string> = {};
   private envSelect: HTMLSelectElement | null = null;
+  // Phase 5.1: connection source + status for the source pill, fed by Game
+  // each frame from the fitness adapter (transport kind, live BLE state).
+  // Null = not set; update() then falls back to the legacy derivation.
+  private connectionSource: string | null = null;
+  private connectionStatus: HudConnectionStatus | null = null;
 
   constructor(container: HTMLElement, environments: readonly { id: string; displayName: string }[], callbacks: HudCallbacks) {
     this.root = container;
@@ -80,14 +87,41 @@ export class HUDManager {
     this.setText('elapsed', formatTime(elapsedSec));
     this.setText('env', environmentName);
     this.setText('state', worldState);
-    const source = snapshot.isStale
-      ? 'BLE 過期 → SIM'
-      : snapshot.source === 'ble'
-        ? 'BLE 已連線'
-        : 'SIM 模擬';
-    this.setText('source', source);
+    this.setText('source', this.sourceText(snapshot));
     const pauseBtn = this.root.querySelector('#hud-pause');
     if (pauseBtn) pauseBtn.textContent = worldState === 'PAUSED' ? '繼續' : '暫停';
+  }
+
+  /**
+   * Phase 5.1: connection source pill. When a source label has been set
+   * (Electron BLE / Web Bluetooth / Simulation / Unsupported) the pill
+   * shows "<source> · <status>"; without one it keeps the legacy text
+   * ('BLE 已連線' / 'BLE 過期 → SIM' / 'SIM 模擬').
+   */
+  private sourceText(snapshot: FitnessSnapshot): string {
+    if (this.connectionStatus === 'connecting') {
+      return `${this.connectionSource ?? 'BLE'} · 連線中…`;
+    }
+    if (this.connectionSource !== null) {
+      const status =
+        this.connectionStatus ??
+        (snapshot.isStale ? 'stale' : snapshot.source === 'ble' ? 'connected' : 'disconnected');
+      const statusText =
+        status === 'connected' ? '已連線' : status === 'stale' ? '已連線（過期）' : '未連線';
+      return `${this.connectionSource} · ${statusText}`;
+    }
+    return snapshot.isStale ? 'BLE 過期 → SIM' : snapshot.source === 'ble' ? 'BLE 已連線' : 'SIM 模擬';
+  }
+
+  /** Phase 5.1: set the connection source label for the source pill
+   *  ('Electron BLE' | 'Web Bluetooth' | 'Simulation' | 'Unsupported'). */
+  setConnectionSource(label: string): void {
+    this.connectionSource = label;
+  }
+
+  /** Phase 5.1: set the live connection status for the source pill. */
+  setConnectionStatus(status: HudConnectionStatus): void {
+    this.connectionStatus = status;
   }
 
   setEnvironmentId(environmentId: string): void {

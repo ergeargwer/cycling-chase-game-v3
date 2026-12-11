@@ -92,6 +92,21 @@ export class WorldStatusUI {
     this.bleStatus.textContent = connected ? `已連線訓練台：${name}` : '未連線訓練台 — 以模擬模式騎乘';
   }
 
+  /**
+   * Phase 5.1: this browser/runtime cannot do BLE at all (no Electron
+   * preload bridge, no Web Bluetooth). Show a clear compatibility message
+   * in the menu — never a silent sim fallback — and disable the scan
+   * button so the user is not invited to try a scan that cannot work.
+   */
+  setBleUnsupported(): void {
+    if (this.bleStatus) {
+      this.bleStatus.textContent =
+        '此瀏覽器不支援 Web Bluetooth — 請使用 Chrome 或 Edge（桌機 / Android）連接訓練台；目前以模擬模式騎乘。';
+    }
+    const scanBtn = this.menuRoot.querySelector<HTMLButtonElement>('#menu-ble');
+    if (scanBtn) scanBtn.disabled = true;
+  }
+
   /** Phase 4: one-line summary of the last completed session. Empty clears it. */
   setLastSessionSummary(text: string): void {
     const el = this.menuRoot.querySelector<HTMLElement>('#menu-summary');

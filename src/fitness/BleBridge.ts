@@ -20,6 +20,13 @@ export interface BleBridgeAPI {
   onData(cb: (data: BikeData) => void): () => void;
   onConnect(cb: (name: string) => void): () => void;
   onDisconnect(cb: (msg: string) => void): () => void;
+  /** Phase 5.1: which transport this bridge uses. Bridges that wrap a
+   *  BleAdapter (BleAdapterBridge) set it; the Electron preload bridge and
+   *  the mock leave it unset and callers derive the kind instead. */
+  transportKind?: 'electron' | 'web-bluetooth' | 'simulation';
+  /** Phase 5.1: optional teardown for bridges that own an adapter
+   *  (BleAdapterBridge.dispose). Called from FitnessDataAdapter.destroy. */
+  dispose?: () => void;
 }
 
 declare global {

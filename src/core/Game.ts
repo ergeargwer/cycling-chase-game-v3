@@ -8,6 +8,7 @@ import { EventBus } from './EventBus';
 import { GameLoop } from './GameLoop';
 import { GameState, formatTime } from './GameState';
 import { FitnessDataAdapter } from '../fitness/FitnessDataAdapter';
+import type { BleBridgeAPI } from '../fitness/BleBridge';
 import { WorldManager } from '../world/WorldManager';
 import { ENVIRONMENTS, getEnvironment } from '../world/EnvironmentConfig';
 import { HUDManager } from '../ui/HUDManager';
@@ -24,6 +25,20 @@ import { AudioManager } from '../audio/AudioManager';
 import { AudioRouter } from '../audio/AudioRouter';
 import { PerformanceMonitor, type PerformanceSnapshot } from './PerformanceMonitor';
 
+/**
+ * Phase 5.1: boot-time options for the BLE runtime selection. The renderer
+ * entry resolves the transport (Electron / Web Bluetooth / unsupported) and
+ * passes it in; without options the game keeps the legacy behaviour
+ * (Electron preload bridge if present, otherwise simulation).
+ */
+export interface GameOptions {
+  /** Bridge wrapping the selected BleAdapter (Electron / Web Bluetooth). */
+  fitnessBridge?: BleBridgeAPI;
+  /** True when this runtime cannot do BLE at all — the menu shows a
+   *  compatibility message instead of silently running in simulation. */
+  bleUnsupported?: boolean;
+}
+
 export class Game {
   private readonly app = new PIXI.Application();
   private readonly bus = new EventBus();
@@ -38,6 +53,11 @@ export class Game {
   private resizeTimer: ReturnType<typeof setTimeout> | null = null;
   private destroyed = false;
   private initialized = false;
+  // Phase 5.1: BLE runtime selection (from GameOptions). bleConnecting is
+  // true only while a scan/connect is in flight, so the HUD can show
+  // 'connecting' instead of the pre-scan state.
+  private readonly bleUnsupported: boolean;
+  private bleConnecting = false;
   // Phase 4 (D5): re-entrancy guards for the async session transitions.
   private enteringWorld = false;
   private exitingToMenu = false;
@@ -72,8 +92,12 @@ export class Game {
     },
   });
 
-  constructor() {
-    this.fitness = new FitnessDataAdapter(this.bus, { simMode: 'variable' });
+  constructor(options: GameOptions = {}) {
+    this.fitness = new FitnessDataAdapter(this.bus, {
+      simMode: 'variable',
+      ...(options.fitnessBridge ? { bridge: options.fitnessBridge } : {}),
+    });
+    this.bleUnsupported = options.bleUnsupported ?? false;
   }
 
   /** Phase 5 diagnostics for CDP / dev tooling. */
@@ -163,6 +187,9 @@ export class Game {
       onBleScan: () => void this.scanBle(),
       onToggleMute: () => this.audio.toggleMute(),
     });
+    // Phase 5.1: unsupported runtime — say so in the menu, do not fail
+    // silently into simulation.
+    if (this.bleUnsupported) this.statusUI.setBleUnsupported();
 
     // Single loop handler for the whole app.
     this.removeLoopHandler = this.loop.addHandler((dt, nowMs) => this.onFrame(dt, nowMs));
@@ -199,6 +226,7 @@ export class Game {
       textureCacheEntries,
     );
     const snapshot = this.fitness.snapshot();
+    this.refreshHudConnection();
     this.hud?.update(snapshot, this.world.worldState, getEnvironment(this.world.currentEnvironmentId).displayName, this.world.elapsedSec);
     if (this.world.worldState === 'PAUSED') this.statusUI?.showPause();
     else this.statusUI?.hidePause();
@@ -295,9 +323,46 @@ export class Game {
   }
 
   private async scanBle(): Promise<void> {
-    const res = await this.fitness.scanBle();
-    if (res?.ok) this.statusUI?.setBleStatus(true, res.name ?? '騎行台');
-    else this.statusUI?.setBleStatus(false, '');
+    this.bleConnecting = true;
+    try {
+      const res = await this.fitness.scanBle();
+      if (res?.ok) this.statusUI?.setBleStatus(true, res.name ?? '騎行台');
+      else this.statusUI?.setBleStatus(false, '');
+    } finally {
+      this.bleConnecting = false;
+    }
+  }
+
+  /**
+   * Phase 5.1: feed the HUD source pill each frame (change-only text, so
+   * this is cheap). Source is the live transport — Electron BLE /
+   * Web Bluetooth while BLE data is flowing, Simulation while the sim is
+   * the active source, Unsupported when the runtime cannot do BLE.
+   * Status is connected / disconnected / connecting; simulation counts as
+   * connected because it is live data, and a stale BLE link reports stale
+   * through the adapter state.
+   */
+  private refreshHudConnection(): void {
+    if (!this.hud) return;
+    const kind = this.fitness.bleTransportKind;
+    const liveBle = this.fitness.currentSource === 'ble';
+    let label: string;
+    if (this.bleConnecting || liveBle) {
+      label = kind === 'electron' ? 'Electron BLE' : 'Web Bluetooth';
+    } else if (this.bleUnsupported) {
+      label = 'Unsupported';
+    } else {
+      label = 'Simulation';
+    }
+    this.hud.setConnectionSource(label);
+    const status = this.bleConnecting
+      ? 'connecting'
+      : liveBle
+        ? this.fitness.bleConnectionState
+        : this.bleUnsupported
+          ? 'disconnected'
+          : 'connected';
+    this.hud.setConnectionStatus(status);
   }
 
   /**

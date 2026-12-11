@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLE 測試頁 — 智慧騎行 v3</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ble-test">
+      <div class="ble-test-card">
+        <div class="brand">SMART CYCLING · v3 — BLE TEST</div>
+        <h1>Web Bluetooth 測試頁</h1>
+        <p class="menu-sub">開發 / 測試用：直接對 BLE 轉接器連線，不經遊戲主迴圈。連線請用 Chrome 或 Edge（桌機 / Android，HTTPS 或 localhost）。</p>
+        <p><a class="menu-btn ble-test-back" href="./index.html">← 回主畫面</a></p>
+      </div>
+
+      <div class="ble-test-card">
+        <h2>瀏覽器相容性</h2>
+        <div class="ble-test-row"><span>執行環境</span><span id="bt-runtime">—</span></div>
+        <div class="ble-test-row"><span>Web Bluetooth 支援</span><span id="bt-webbt">—</span></div>
+        <div class="ble-test-row"><span>navigator.bluetooth</span><span id="bt-navbt">—</span></div>
+        <div class="ble-test-row"><span>安全內容（HTTPS / localhost）</span><span id="bt-secure">—</span></div>
+        <div class="ble-test-row"><span>User Agent</span><span id="bt-ua" class="ble-test-mono">—</span></div>
+      </div>
+
+      <div class="ble-test-card">
+        <h2>連線</h2>
+        <div class="ble-test-row"><span>模式</span><span id="bt-mode">LIVE</span></div>
+        <div class="ble-test-row"><span>GATT 連線狀態</span><span id="bt-gatt">未連線</span></div>
+        <div class="ble-test-row"><span>裝置名稱</span><span id="bt-device">unavailable</span></div>
+        <div class="ble-test-row"><span>可用服務</span><span id="bt-services">unavailable</span></div>
+        <div class="ble-test-row"><span>可用特徵</span><span id="bt-chars">unavailable</span></div>
+        <div class="ble-test-actions">
+          <button type="button" id="bt-connect" class="menu-btn-primary">連線（Connect）</button>
+          <button type="button" id="bt-disconnect" class="menu-btn">中斷連線</button>
+          <button type="button" id="bt-reconnect" class="menu-btn">手動重新連線</button>
+          <button type="button" id="bt-sim" class="menu-btn">模擬數據：關</button>
+        </div>
+        <p class="menu-hint">連線必須由按鈕點擊觸發（瀏覽器要求使用者手勢）。中斷後請用「手動重新連線」恢復，不會自動重連。</p>
+      </div>
+
+      <div class="ble-test-card">
+        <h2>即時數據</h2>
+        <div class="ble-test-row"><span>功率</span><span id="bt-power">unavailable</span></div>
+        <div class="ble-test-row"><span>踏頻</span><span id="bt-cadence">unavailable</span></div>
+        <div class="ble-test-row"><span>速度</span><span id="bt-speed">unavailable</span></div>
+        <div class="ble-test-row"><span>心率</span><span id="bt-hr">unavailable</span></div>
+        <p class="menu-hint">不支援的欄位顯示 unavailable，絕不顯示 0。</p>
+      </div>
+
+      <div class="ble-test-card">
+        <h2>數據新鮮度（自上次封包起）</h2>
+        <div class="ble-test-row"><span>indoor-bike（FTMS）</span><span id="bt-fresh-indoor-bike">—</span></div>
+        <div class="ble-test-row"><span>cycling-power</span><span id="bt-fresh-cycling-power">—</span></div>
+        <div class="ble-test-row"><span>csc（速度 / 踏頻）</span><span id="bt-fresh-csc">—</span></div>
+        <div class="ble-test-row"><span>heart-rate</span><span id="bt-fresh-heart-rate">—</span></div>
+      </div>
+
+      <div class="ble-test-card">
+        <h2>診斷紀錄</h2>
+        <div id="bt-log" class="ble-test-log" aria-live="polite"></div>
+        <div class="ble-test-actions">
+          <button type="button" id="bt-clear-log" class="menu-btn">清除紀錄</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./ble-test.ts"></script>
+  </body>
+</html>
