@@ -1,0 +1,17 @@
+{
+  "log": [
+    "entered world, env=shiba",
+    "screenshot: probe-shiba-before-switch.png",
+    "--- switch shiba -> foodpanda (no encounter interaction) ---",
+    "EXCEPTION: TypeError: Cannot read properties of null (reading 'alphaMode')",
+    "env now: foodpanda",
+    "canvas brightness after foodpanda switch (0-765 scale): 0",
+    "screenshot: probe-foodpanda-after-switch.png",
+    "exceptions so far: 1",
+    "--- switch foodpanda -> bear (control) ---",
+    "canvas brightness after bear switch: 0",
+    "screenshot: probe-bear-after-switch.png",
+    "exceptions total: 1",
+    "PROBE DONE"
+  ]
+}

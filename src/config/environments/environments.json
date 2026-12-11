@@ -1,0 +1,907 @@
+{
+  "version": 1,
+  "note": "Data-driven modern environments. Palettes/fog/road values adapted from v2 visual-colors.ts and environment-config.ts. L4/L6 are procedural (no asset files). artReferencePath is null in Phase 1: background JPGs are art references only and are not displayed.",
+  "environments": [
+    {
+      "id": "shiba",
+      "displayName": "柴犬夜騎",
+      "roadStyle": "asphalt_highway",
+      "fogAlpha": 0.14,
+      "fogColor": 1120048,
+      "palette": {
+        "group": "cold_night",
+        "environment": {
+          "skyTop": 461336,
+          "skyHorizon": 1581378,
+          "farMist": 1120048,
+          "midTone": 1383219,
+          "roadBase": 1842726,
+          "roadEdge": 4937059,
+          "roadDash": 12887130,
+          "roadside": 1055762
+        },
+        "focalLight": {
+          "keyLight": 16774102,
+          "rimLight": 16770208,
+          "lampGlow": 16768100,
+          "secondaryAccent": 9684477
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/shiba/l1-far.png",
+          "tint": 1120048
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/shiba/l2-mid.png",
+          "tint": 1383219
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "stars",
+          "color": 16777215,
+          "density": 0.6,
+          "additive": false
+        }
+      ],
+      "ambientEffects": [
+        "stars"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "bear",
+      "displayName": "森林黑熊",
+      "roadStyle": "forest_trail",
+      "fogAlpha": 0.34,
+      "fogColor": 794136,
+      "palette": {
+        "group": "eerie_green",
+        "environment": {
+          "skyTop": 396559,
+          "skyHorizon": 1124128,
+          "farMist": 794136,
+          "midTone": 1190174,
+          "roadBase": 1841686,
+          "roadEdge": 4078131,
+          "roadDash": 8153668,
+          "roadside": 859924
+        },
+        "focalLight": {
+          "keyLight": 14677987,
+          "rimLight": 12120714,
+          "lampGlow": 12904570,
+          "secondaryAccent": 7268279
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/bear/l1-far.png",
+          "tint": 794136
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/bear/l2-mid.png",
+          "tint": 1190174
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "fireflies",
+          "color": 13172602,
+          "density": 0.85,
+          "additive": true
+        },
+        {
+          "type": "falling_leaves",
+          "color": 12875834,
+          "density": 0.5,
+          "additive": false
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "fireflies",
+        "falling_leaves"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "godzilla",
+      "displayName": "哥吉拉都市",
+      "roadStyle": "urban_wet_asphalt",
+      "fogAlpha": 0.18,
+      "fogColor": 1315378,
+      "palette": {
+        "group": "urban_neon",
+        "environment": {
+          "skyTop": 526108,
+          "skyHorizon": 1775424,
+          "farMist": 1315378,
+          "midTone": 1644349,
+          "roadBase": 1645090,
+          "roadEdge": 5396078,
+          "roadDash": 6796233,
+          "roadside": 1315872
+        },
+        "focalLight": {
+          "keyLight": 14742270,
+          "rimLight": 16735400,
+          "lampGlow": 16737962,
+          "secondaryAccent": 6220500
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/godzilla/l1-far.png",
+          "tint": 1315378
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/godzilla/l2-mid.png",
+          "tint": 1644349
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "neon_bokeh",
+          "color": 16735400,
+          "density": 0.7,
+          "additive": true
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "neon_bokeh"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "redlady",
+      "displayName": "紅衣小姐",
+      "roadStyle": "cemetery_damp_lane",
+      "fogAlpha": 0.42,
+      "fogColor": 924955,
+      "palette": {
+        "group": "eerie_green",
+        "environment": {
+          "skyTop": 396560,
+          "skyHorizon": 1123362,
+          "farMist": 924955,
+          "midTone": 1320482,
+          "roadBase": 1777694,
+          "roadEdge": 4148808,
+          "roadDash": 6715495,
+          "roadside": 923925
+        },
+        "focalLight": {
+          "keyLight": 13761253,
+          "rimLight": 7268279,
+          "lampGlow": 16751426,
+          "secondaryAccent": 15680580
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/redlady/l1-far.png",
+          "tint": 924955
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/redlady/l2-mid.png",
+          "tint": 1320482
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "will_o_wisp",
+          "color": 7268279,
+          "density": 0.75,
+          "additive": true
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "will_o_wisp"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "jiangshi",
+      "displayName": "殭屍村落",
+      "roadStyle": "rural_village_road",
+      "fogAlpha": 0.38,
+      "fogColor": 990750,
+      "palette": {
+        "group": "eerie_green",
+        "environment": {
+          "skyTop": 462354,
+          "skyHorizon": 1254950,
+          "farMist": 990750,
+          "midTone": 1451812,
+          "roadBase": 1777438,
+          "roadEdge": 4082503,
+          "roadDash": 5794656,
+          "roadside": 923412
+        },
+        "focalLight": {
+          "keyLight": 14742270,
+          "rimLight": 8246268,
+          "lampGlow": 6220500,
+          "secondaryAccent": 16498468
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/jiangshi/l1-far.png",
+          "tint": 990750
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/jiangshi/l2-mid.png",
+          "tint": 1451812
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "will_o_wisp",
+          "color": 6220500,
+          "density": 0.65,
+          "additive": true
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "will_o_wisp"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "alien",
+      "displayName": "外星田野",
+      "roadStyle": "farmland_lane",
+      "fogAlpha": 0.28,
+      "fogColor": 793385,
+      "palette": {
+        "group": "cold_night",
+        "environment": {
+          "skyTop": 330268,
+          "skyHorizon": 926774,
+          "farMist": 793385,
+          "midTone": 1057826,
+          "roadBase": 1711650,
+          "roadEdge": 3953232,
+          "roadDash": 5023382,
+          "roadside": 728084
+        },
+        "focalLight": {
+          "keyLight": 13433841,
+          "rimLight": 3003583,
+          "lampGlow": 6220500,
+          "secondaryAccent": 3718648
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/alien/l1-far.png",
+          "tint": 793385
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/alien/l2-mid.png",
+          "tint": 1057826
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "ufo_lights",
+          "color": 3003583,
+          "density": 0.7,
+          "additive": true
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "ufo_lights"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "dumptruck",
+      "displayName": "砂石車工地",
+      "roadStyle": "gravel_work_road",
+      "fogAlpha": 0.22,
+      "fogColor": 1971736,
+      "palette": {
+        "group": "warm_heat",
+        "environment": {
+          "skyTop": 1051664,
+          "skyHorizon": 2628372,
+          "farMist": 1971736,
+          "midTone": 2497556,
+          "roadBase": 2367512,
+          "roadEdge": 7034424,
+          "roadDash": 14264363,
+          "roadside": 1905674
+        },
+        "focalLight": {
+          "keyLight": 16772565,
+          "rimLight": 16498468,
+          "lampGlow": 16347926,
+          "secondaryAccent": 16707722
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/dumptruck/l1-far.png",
+          "tint": 1971736
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/dumptruck/l2-mid.png",
+          "tint": 2497556
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "dust",
+          "color": 12887412,
+          "density": 0.9,
+          "additive": false
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "dust"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "foodpanda",
+      "displayName": "外送夜市",
+      "roadStyle": "urban_wet_asphalt",
+      "fogAlpha": 0.16,
+      "fogColor": 1577766,
+      "palette": {
+        "group": "urban_neon",
+        "environment": {
+          "skyTop": 920344,
+          "skyHorizon": 2364972,
+          "farMist": 1577766,
+          "midTone": 2235187,
+          "roadBase": 1973798,
+          "roadEdge": 5395040,
+          "roadDash": 14265674,
+          "roadside": 1447452
+        },
+        "focalLight": {
+          "keyLight": 16708551,
+          "rimLight": 16739229,
+          "lampGlow": 16765286,
+          "secondaryAccent": 2282478
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/foodpanda/l1-far.png",
+          "tint": 1577766
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/foodpanda/l2-mid.png",
+          "tint": 2235187
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "neon_bokeh",
+          "color": 16739229,
+          "density": 0.75,
+          "additive": true
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "neon_bokeh"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "grandma",
+      "displayName": "阿嬤巷弄",
+      "roadStyle": "alley_pavement",
+      "fogAlpha": 0.14,
+      "fogColor": 1709588,
+      "palette": {
+        "group": "warm_heat",
+        "environment": {
+          "skyTop": 855060,
+          "skyHorizon": 2366228,
+          "farMist": 1709588,
+          "midTone": 2498328,
+          "roadBase": 2170394,
+          "roadEdge": 6706240,
+          "roadDash": 13211168,
+          "roadside": 1512464
+        },
+        "focalLight": {
+          "keyLight": 16708551,
+          "rimLight": 16172115,
+          "lampGlow": 15777888,
+          "secondaryAccent": 16486972
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/grandma/l1-far.png",
+          "tint": 1709588
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/grandma/l2-mid.png",
+          "tint": 2498328
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "stars",
+          "color": 16770208,
+          "density": 0.45,
+          "additive": false
+        }
+      ],
+      "ambientEffects": [
+        "stars"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "ambulance",
+      "displayName": "救護大道",
+      "roadStyle": "hospital_avenue",
+      "fogAlpha": 0.15,
+      "fogColor": 1186086,
+      "palette": {
+        "group": "urban_neon",
+        "environment": {
+          "skyTop": 658968,
+          "skyHorizon": 1515568,
+          "farMist": 1186086,
+          "midTone": 1844016,
+          "roadBase": 2106154,
+          "roadEdge": 5923440,
+          "roadDash": 15857145,
+          "roadside": 1382432
+        },
+        "focalLight": {
+          "keyLight": 16317180,
+          "rimLight": 6333946,
+          "lampGlow": 15680580,
+          "secondaryAccent": 3900150
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/ambulance/l1-far.png",
+          "tint": 1186086
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/ambulance/l2-mid.png",
+          "tint": 1844016
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "neon_bokeh",
+          "color": 15680580,
+          "density": 0.5,
+          "additive": true
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "neon_bokeh"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "firetruck",
+      "displayName": "消防街區",
+      "roadStyle": "scorched_street",
+      "fogAlpha": 0.36,
+      "fogColor": 2363405,
+      "palette": {
+        "group": "warm_heat",
+        "environment": {
+          "skyTop": 1181962,
+          "skyHorizon": 3675660,
+          "farMist": 2363405,
+          "midTone": 3020562,
+          "roadBase": 2103832,
+          "roadEdge": 7031352,
+          "roadDash": 16498468,
+          "roadside": 1577229
+        },
+        "focalLight": {
+          "keyLight": 16772565,
+          "rimLight": 16347926,
+          "lampGlow": 15680580,
+          "secondaryAccent": 16638023
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/firetruck/l1-far.png",
+          "tint": 2363405
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/firetruck/l2-mid.png",
+          "tint": 3020562
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "embers",
+          "color": 16347926,
+          "density": 0.95,
+          "additive": true
+        },
+        {
+          "type": "smoke",
+          "color": 7041664,
+          "density": 0.75,
+          "additive": false
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "embers",
+        "smoke",
+        "dust"
+      ],
+      "artReferencePath": null
+    },
+    {
+      "id": "bikini",
+      "displayName": "海岸騎行",
+      "roadStyle": "waterfront_promenade",
+      "fogAlpha": 0.16,
+      "fogColor": 924464,
+      "palette": {
+        "group": "cold_night",
+        "environment": {
+          "skyTop": 462110,
+          "skyHorizon": 1188413,
+          "farMist": 924464,
+          "midTone": 1319482,
+          "roadBase": 1843754,
+          "roadEdge": 5398640,
+          "roadDash": 14469796,
+          "roadside": 1054752
+        },
+        "focalLight": {
+          "keyLight": 15792639,
+          "rimLight": 8246268,
+          "lampGlow": 16569165,
+          "secondaryAccent": 3718648
+        }
+      },
+      "layers": [
+        {
+          "layer": "L0",
+          "speed": 0.05,
+          "assetPath": null
+        },
+        {
+          "layer": "L1",
+          "speed": 0.18,
+          "assetPath": "assets/environments/modern/bikini/l1-far.png",
+          "tint": 924464
+        },
+        {
+          "layer": "L2",
+          "speed": 0.45,
+          "assetPath": "assets/environments/modern/bikini/l2-mid.png",
+          "tint": 1319482
+        },
+        {
+          "layer": "L3",
+          "speed": 0.88,
+          "assetPath": "assets/environments/modern/foodpanda/l3-lamp.png"
+        },
+        {
+          "layer": "L4",
+          "speed": 1.0,
+          "assetPath": null
+        },
+        {
+          "layer": "L6",
+          "speed": 1.25,
+          "assetPath": null,
+          "alpha": 0.75
+        }
+      ],
+      "particles": [
+        {
+          "type": "water_sparkle",
+          "color": 8246268,
+          "density": 0.65,
+          "additive": true
+        }
+      ],
+      "ambientEffects": [
+        "stars",
+        "water_sparkle"
+      ],
+      "artReferencePath": null
+    }
+  ]
+}
