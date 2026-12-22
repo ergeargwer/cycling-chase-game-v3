@@ -64,8 +64,11 @@ const team = this.add.sprite(x, groundY, 'baishatun', 'walk_00')
 
 - 角色定義 `src/config/characters/baishatun-procession.json`：ambient、
   threatLevel 1、cell 924×288（atlas 0.75 倍縮放）、13 幀、12 fps、
-  baselineRatio 0.953（腳底 pivot）、display height 240（與既有角色一致，
-  隊伍寬約 847px）
+  baselineRatio 0.953（腳底 pivot）、display height 200（2026-12-22 用戶
+  iPad 實機截圖回報隊伍比率過大後由 240 下修：截圖量測騎士連人帶車
+  高 270 單位、轎班 188（70%）、神轎 260（96%，幾乎與騎士同高）；
+  下修後神轎約騎士 80%、轎班約 58%，隊伍寬約 706px，與夜市攤販
+  display height 200 同級。腳底 pivot 不變，地面對齊不受影響）
 - 行為 `behaviors/baishatun-procession.json`：ENTERING→ESCORT→PEAK→
   RECOVERY→EXITING，全程 `run` 動畫，無 attack（非敵對護送）
 - Encounter `src/config/encounters/baishatun-escort.json`：ambient 型、

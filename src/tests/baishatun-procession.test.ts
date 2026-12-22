@@ -56,7 +56,7 @@ test('baishatun: actor slices 13 frames and advances at 12 fps', () => {
   actor.playAnimation('run');
   actor.update(1 / 12);
   actor.update(1.083); // one full gait cycle returns near frame 0
-  assert.equal(actor.getVisualHeight(), 240);
+  assert.equal(actor.getVisualHeight(), 200);
   assert.deepEqual(actor.getPosition(), { x: 640, y: 592.8 });
   actor.destroy();
 });
