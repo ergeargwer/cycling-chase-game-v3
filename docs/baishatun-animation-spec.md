@@ -64,11 +64,24 @@ const team = this.add.sprite(x, groundY, 'baishatun', 'walk_00')
 
 - 角色定義 `src/config/characters/baishatun-procession.json`：ambient、
   threatLevel 1、cell 924×288（atlas 0.75 倍縮放）、13 幀、12 fps、
-  baselineRatio 0.953（腳底 pivot）、display height 200（2026-12-22 用戶
-  iPad 實機截圖回報隊伍比率過大後由 240 下修：截圖量測騎士連人帶車
-  高 270 單位、轎班 188（70%）、神轎 260（96%，幾乎與騎士同高）；
-  下修後神轎約騎士 80%、轎班約 58%，隊伍寬約 706px，與夜市攤販
-  display height 200 同級。腳底 pivot 不變，地面對齊不受影響）
+  baselineRatio 0.953（腳底 pivot）、display height 340（人物高度基準，
+  見下段）。腳底 pivot 不變，地面對齊不受影響）
+- **人物高度比率（2026-12-22 用戶指示：「應以人高度評估，不要用隊伍
+  長度評估」）**：先前以隊伍整體佔幅評估，display height 240→200，
+  結果轎班明顯矮於三輪車阿嬤與騎士，過小。改以人物身高為唯一基準：
+  - 遊戲內標準站立人物高約 **225px**（760p 基準）：三輪車阿嬤坐姿
+    人物顯示高約 182px（素材人物約 404/492 × display 222），以坐姿
+    冠頂至腳約為站立身高 85% 換算站立約 214px（長者偏矮）；外送員
+    坐姿約 198px（441/540 × 242）換算站立約 233px；騎士骨架節段
+    （腿 200＋軀幹 87＋頭頸約 95 canonical × 275/460）換算站立約
+    225px。三者平均約 224px，定標準 225px。夜市攤販素材為佔位圖
+    無人物，不列入。
+  - Atlas 人物占比：cell 924×288，內容高 263px（y12–274）；香燈腳
+    人物高 176px（帽頂 y99–腳底 y274）、轎班 168px（y107–274），
+    平均 172px，佔內容高 65.4%。
+  - 反推 display height = 225 × 263 / 172 ≈ 344，取 **340**：轎班
+    人物顯示高約 217px、香燈腳約 228px，符合 225px 標準。隊伍總寬
+    隨之約 1,200px，不作限制（用戶指示）。
 - 行為 `behaviors/baishatun-procession.json`：ENTERING→ESCORT→PEAK→
   RECOVERY→EXITING，全程 `run` 動畫，無 attack（非敵對護送）
 - Encounter `src/config/encounters/baishatun-escort.json`：ambient 型、

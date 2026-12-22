@@ -56,7 +56,10 @@ test('baishatun: actor slices 13 frames and advances at 12 fps', () => {
   actor.playAnimation('run');
   actor.update(1 / 12);
   actor.update(1.083); // one full gait cycle returns near frame 0
-  assert.equal(actor.getVisualHeight(), 200);
+  // Person-height standard (2026-12-22 user instruction: judge scale by
+  // person height, not team length): display 340 -> bearer/pilgrim person
+  // ~217-228 px, matching the ~225 px standing-person standard.
+  assert.equal(actor.getVisualHeight(), 340);
   assert.deepEqual(actor.getPosition(), { x: 640, y: 592.8 });
   actor.destroy();
 });
