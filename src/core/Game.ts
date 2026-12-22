@@ -18,6 +18,8 @@ import type { CharacterRegistry } from '../characters/CharacterRegistry';
 import type { SpawnPosition } from '../characters/CharacterDefinition';
 import { loadCharacterRegistry } from '../characters/character-config-loader';
 import { CharacterDevPanel } from '../ui/CharacterDevPanel';
+// TEST-ONLY character menu (2026-12-22): removable — see TestCharacterMenu.ts.
+import { installTestCharacterMenu } from '../ui/TestCharacterMenu';
 import { EncounterDirector } from '../encounter/EncounterDirector';
 import { loadEncounterRegistry } from '../encounter/encounter-config-loader';
 import type { EncounterRegistry } from '../encounter/EncounterRegistry';
@@ -72,6 +74,8 @@ export class Game {
   // entirely by the validated CharacterRegistry.
   private characterManager: CharacterManager | null = null;
   private characterDevPanel: CharacterDevPanel | null = null;
+  // TEST-ONLY character menu destroy handle (removable with its wiring).
+  private removeTestCharacterMenu: (() => void) | null = null;
   // Phase 3 encounter director: generic wiring only — driven entirely by the
   // validated EncounterRegistry, no encounter or character ids here.
   private encounterDirector: EncounterDirector | null = null;
@@ -180,6 +184,28 @@ export class Game {
       onExit: () => void this.exitToMenu(),
       onEnvironmentChange: (id) => void this.switchEnvironment(id),
     });
+    // TEST-ONLY character menu (2026-12-22): dropdown in the HUD bottom bar
+    // to spawn any registered character for visual testing. REMOVAL: delete
+    // this block, the import + field above, src/ui/TestCharacterMenu.ts and
+    // src/tests/test-character-menu.test.ts. Generic wiring only.
+    if (this.characterManager) {
+      const manager = this.characterManager;
+      const hudBottom = hudEl.querySelector<HTMLElement>('.hud-bottom');
+      if (hudBottom) {
+        this.removeTestCharacterMenu = installTestCharacterMenu(hudBottom, {
+          listCharacters: () => manager.registeredCharacters,
+          spawn: (characterId, position) => {
+            const { x, y } = this.resolveSpawnPosition(position);
+            return manager.spawn(characterId, {
+              position,
+              x,
+              y,
+              environmentId: this.world?.currentEnvironmentId,
+            });
+          },
+        });
+      }
+    }
     this.statusUI = new WorldStatusUI(menuEl, pauseEl, envList, {
       onStart: (planId, environmentId) => void this.enterWorld(planId, environmentId),
       onResume: () => this.togglePause(),
@@ -528,6 +554,9 @@ export class Game {
     if (this.resizeTimer) clearTimeout(this.resizeTimer);
     this.characterDevPanel?.destroy();
     this.characterDevPanel = null;
+    // TEST-ONLY character menu cleanup (removable with its wiring).
+    this.removeTestCharacterMenu?.();
+    this.removeTestCharacterMenu = null;
     this.audioRouter?.dispose();
     this.audioRouter = null;
     this.audio.dispose();

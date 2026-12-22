@@ -95,10 +95,22 @@ export class CharacterManager {
     return this.instances.size;
   }
 
-  /** Read-only list of registered characters (id + rig) for dev tooling. */
-  get registeredCharacters(): readonly { id: string; rigType: string }[] {
+  /** Read-only list of registered characters for dev/test tooling. */
+  get registeredCharacters(): readonly {
+    id: string;
+    rigType: string;
+    name: string;
+    allowedPositions: readonly SpawnPosition[];
+  }[] {
     return Object.freeze(
-      this.registry.getAll().map((c) => Object.freeze({ id: c.definition.id, rigType: c.definition.rigType })),
+      this.registry.getAll().map((c) =>
+        Object.freeze({
+          id: c.definition.id,
+          rigType: c.definition.rigType,
+          name: c.definition.name,
+          allowedPositions: Object.freeze([...c.definition.spawnRules.allowedPositions]),
+        }),
+      ),
     );
   }
 
