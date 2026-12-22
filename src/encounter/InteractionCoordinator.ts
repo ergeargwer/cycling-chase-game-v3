@@ -16,7 +16,7 @@ export type CoordinatorStatus = 'spawning' | 'active' | 'ended';
 export interface CoordinatorOptions {
   characters: CharacterManager;
   getEnvironmentId: () => string;
-  resolvePosition: (position: SpawnPosition) => { x: number; y: number };
+  resolvePosition: (position: SpawnPosition) => { x: number; y: number; maxRightX?: number };
   onFirstSpawn?: (instanceId: string) => void;
   onSpawnError?: (characterId: string, error: string) => void;
 }
@@ -31,7 +31,7 @@ export interface CoordinatorTick {
 export class InteractionCoordinator {
   private readonly characters: CharacterManager;
   private readonly getEnvironmentId: () => string;
-  private readonly resolvePosition: (position: SpawnPosition) => { x: number; y: number };
+  private readonly resolvePosition: (position: SpawnPosition) => { x: number; y: number; maxRightX?: number };
   private readonly onFirstSpawn?: (instanceId: string) => void;
   private readonly onSpawnError?: (characterId: string, error: string) => void;
   private readonly definition: EncounterDefinition;
@@ -81,10 +81,10 @@ export class InteractionCoordinator {
     // Issue due spawns (async; results attach via the promise handlers).
     for (const task of this.planner.dueTasks(elapsedSec)) {
       task.attempted = true;
-      const { x, y } = this.planner.resolve(task, this.resolvePosition);
+      const { x, y, maxRightX } = this.planner.resolve(task, this.resolvePosition);
       this.pendingSpawns++;
       void this.characters
-        .spawn(task.characterId, { position: task.position, x, y, environmentId: this.getEnvironmentId() })
+        .spawn(task.characterId, { position: task.position, x, y, maxRightX, environmentId: this.getEnvironmentId() })
         .then((instanceId) => {
           this.pendingSpawns--;
           if (this.ended) {

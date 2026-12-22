@@ -70,6 +70,9 @@ export interface ChaserActor {
   /** Current animation name ('' before the first playAnimation). */
   getCurrentAnimation(): string;
   getVisualHeight(): number;
+  /** Rendered width in px at baseline scale, when the rig knows it (wide
+   *  actors use it for spawn-gap clamping). Optional. */
+  getVisualWidth?(): number;
   /** Idempotent: safe to call repeatedly; after destroy, update() is a no-op. */
   destroy(): void;
 }

@@ -15,10 +15,14 @@ export type InstanceLifecycle = 'CREATED' | 'INITIALIZING' | 'ACTIVE' | 'EXITING
 export interface SpawnContext {
   /** Spawn position enum (validated against the definition's allowedPositions). */
   position: SpawnPosition;
-  /** World coordinates in px (resolved by the caller from scene geometry). */
+  /** World coordinates in px (resolved by the caller from scene geometry).
+   *  y is the actor's ground anchor and must be the scene GROUND_Y at x. */
   x: number;
   y: number;
   environmentId?: string;
+  /** Optional right-edge limit in px: wide actors are shifted left so
+   *  their right edge stays at or before this x (spawn-gap keeping). */
+  maxRightX?: number;
 }
 
 export interface CharacterInstance {
@@ -47,6 +51,13 @@ export interface CharacterManagerOptions {
   /** Pixi container actor roots are added to (the world's game layer). */
   host: PIXI.Container;
   factory?: CharacterFactory;
+  /**
+   * Uniform display scale applied to every actor root (definition display
+   * heights are authored at the 760p baseline). The game passes the scene
+   * viewportScale so characters scale together with the rider and their
+   * relative proportions hold on any viewport. Defaults to 1.
+   */
+  getDisplayScale?: () => number;
 }
 
 /** Lifecycle event for outside observers (Phase 5 audio routing).
@@ -62,6 +73,7 @@ export class CharacterManager {
   private readonly registry: CharacterRegistry;
   private readonly host: PIXI.Container;
   private readonly factory: CharacterFactory;
+  private readonly getDisplayScale: () => number;
   private readonly instances = new Map<string, CharacterInstance>();
   private readonly pendingRemoval = new Set<string>();
   private readonly lifecycleListeners = new Set<(event: CharacterLifecycleEvent) => void>();
@@ -89,6 +101,12 @@ export class CharacterManager {
     this.registry = options.registry;
     this.host = options.host;
     this.factory = options.factory ?? new CharacterFactory();
+    this.getDisplayScale = options.getDisplayScale ?? (() => 1);
+  }
+
+  private displayScale(): number {
+    const s = this.getDisplayScale();
+    return Number.isFinite(s) && s > 0 ? s : 1;
   }
 
   get activeCount(): number {
@@ -156,7 +174,13 @@ export class CharacterManager {
     this.instances.set(instanceId, instance);
     instance.lifecycle = 'INITIALIZING';
     try {
-      actor.setPosition(ctx.x, ctx.y);
+      const scale = this.displayScale();
+      actor.root.scale.set(scale);
+      let spawnX = ctx.x;
+      if (ctx.maxRightX !== undefined && Number.isFinite(ctx.maxRightX) && actor.getVisualWidth) {
+        spawnX = Math.min(spawnX, ctx.maxRightX - (actor.getVisualWidth() * scale) / 2);
+      }
+      actor.setPosition(spawnX, ctx.y);
       actor.setVisible(false); // HIDDEN initial state hides it; FSM entry actions reveal it
       this.host.addChild(actor.root);
       runtime.start();
@@ -180,6 +204,12 @@ export class CharacterManager {
   /** Per-frame update (shared delta time). Drains pending removals first. */
   update(dt: number): void {
     if (this.destroyed) return;
+    // Keep actors at the live display scale so a viewport resize rescales
+    // characters together with the rider (uniform scale, feet anchor fixed).
+    const scale = this.displayScale();
+    for (const instance of this.instances.values()) {
+      if (instance.actor.root.scale.x !== scale) instance.actor.root.scale.set(scale);
+    }
     this.drainPendingRemovals();
     for (const instance of [...this.instances.values()]) {
       if (instance.lifecycle !== 'ACTIVE') continue;

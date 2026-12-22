@@ -221,3 +221,28 @@ test('rig: destroyed actor no longer updates and destroy is idempotent', async (
   assert.doesNotThrow(() => actor.setVisible(true));
   assert.deepEqual(actor.getPosition(), { x: 100, y: 200 });
 });
+
+test('manager: displayScale scales actor root uniformly; maxRightX clamps wide spawn', async () => {
+  const host = new PIXI.Container();
+  let scale = 2;
+  const m = new CharacterManager({
+    registry: registry(),
+    host,
+    factory: new CharacterFactory(fakeLoader),
+    getDisplayScale: () => scale,
+  });
+  // Shiba visual width = 384 * 108 / (384 * 0.5729) = 188.5px at baseline;
+  // at scale 2 half-width is 188.5px, so maxRightX 500 clamps x to ~311.5.
+  const id = await m.spawn('shiba', { position: 'FRONT_SIDE', x: 900, y: 600, maxRightX: 500 });
+  const root = host.children[0] as PIXI.Container;
+  assert.equal(root.scale.x, 2);
+  assert.equal(root.scale.y, 2);
+  const pos = m.getDiagnostics(id)?.position;
+  assert.ok(pos && Math.abs(pos.x - 311.5) < 1, `clamped x=${pos?.x}`);
+  assert.equal(pos?.y, 600);
+  // Resize: live actors follow the new display scale on update.
+  scale = 1.5;
+  m.update(0.016);
+  assert.equal(root.scale.x, 1.5);
+  await m.destroy();
+});

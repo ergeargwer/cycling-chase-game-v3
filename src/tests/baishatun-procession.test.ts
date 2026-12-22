@@ -56,10 +56,21 @@ test('baishatun: actor slices 13 frames and advances at 12 fps', () => {
   actor.playAnimation('run');
   actor.update(1 / 12);
   actor.update(1.083); // one full gait cycle returns near frame 0
-  // Person-height standard (2026-12-22 user instruction: judge scale by
-  // person height, not team length): display 340 -> bearer/pilgrim person
-  // ~217-228 px, matching the ~225 px standing-person standard.
-  assert.equal(actor.getVisualHeight(), 340);
+  // Proportion spec (2026-12-22 user spec, replacing the 225px standard):
+  // H = rider rendered height (wheel bottom -> helmet top) = 275 * 403/460
+  // = 240.9px at the 760p baseline. Person (bearer/pilgrim) must be
+  // 1.10H-1.15H and the palanquin 1.50H-1.60H. Atlas measurements (cell
+  // 924x288, content 263px): person ~170px, palanquin ~228px, ratio 1.34,
+  // so one uniform scale satisfies both. Display 420 -> content scale
+  // 420/261.8 = 1.604 -> person ~273px = 1.13H, palanquin ~366px = 1.52H.
+  assert.equal(actor.getVisualHeight(), 420);
+  const H = 275 * (403 / 460);
+  const contentScale = 420 / (288 * 0.909);
+  const personRatio = (170 * contentScale) / H;
+  const palanquinRatio = (228 * contentScale) / H;
+  assert.ok(personRatio >= 1.1 && personRatio <= 1.15, `person ${personRatio}H`);
+  assert.ok(palanquinRatio >= 1.5 && palanquinRatio <= 1.6, `palanquin ${palanquinRatio}H`);
+  assert.ok(actor.getVisualWidth() > 1400); // wide team: spawn gap clamp applies
   assert.deepEqual(actor.getPosition(), { x: 640, y: 592.8 });
   actor.destroy();
 });

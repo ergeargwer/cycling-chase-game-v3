@@ -49,7 +49,7 @@ export class SpawnPlanner {
   }
 
   /** Resolve one task's screen coordinates now (lazy — screen may have moved). */
-  resolve(task: SpawnTask, resolvePosition: (position: SpawnPosition) => { x: number; y: number }): { x: number; y: number } {
+  resolve(task: SpawnTask, resolvePosition: (position: SpawnPosition) => { x: number; y: number; maxRightX?: number }): { x: number; y: number; maxRightX?: number } {
     return resolvePosition(task.position);
   }
 }

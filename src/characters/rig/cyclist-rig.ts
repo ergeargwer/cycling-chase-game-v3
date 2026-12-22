@@ -316,6 +316,11 @@ export class CyclistRig implements ModernCharacterActor {
     this.displayHeightPx = Math.max(80, heightPx);
     const scale = this.displayHeightPx / this.layout.canonicalHeight;
     this.rigRoot.scale.set(scale);
+    // GROUND_Y lock: the wheel texture content is inset (alpha bounds
+    // y 4..315 of 320), so the rendered tyre bottom sits 2.7 canonical
+    // units above the root origin. Shift the rig down by that amount so
+    // both tyre bottoms rest exactly on the root origin (= GROUND_Y).
+    this.rigRoot.y = 2.7 * scale;
     this.shadowLayer.scale.set(scale);
   }
 

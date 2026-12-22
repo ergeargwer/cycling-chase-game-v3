@@ -75,6 +75,11 @@ export class CreatureCharacterActor implements ChaserActor {
     return this.displayHeightPx;
   }
 
+  getVisualWidth(): number {
+    const scale = this.displayHeightPx / (this.rig.cellHeight * this.rig.contentHeightRatio);
+    return this.rig.cellWidth * scale;
+  }
+
   setPosition(x: number, y: number): void {
     this.lastPosition = { x, y };
     if (!this.destroyed) this.root.position.set(x, y);

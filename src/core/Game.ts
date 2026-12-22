@@ -10,6 +10,7 @@ import { GameState, formatTime } from './GameState';
 import { FitnessDataAdapter } from '../fitness/FitnessDataAdapter';
 import type { BleBridgeAPI } from '../fitness/BleBridge';
 import { WorldManager } from '../world/WorldManager';
+import { RIDER_REFERENCE_DISPLAY_HEIGHT } from '../world/SafePlayArea';
 import { ENVIRONMENTS, getEnvironment } from '../world/EnvironmentConfig';
 import { HUDManager } from '../ui/HUDManager';
 import { WorldStatusUI } from '../ui/WorldStatusUI';
@@ -195,11 +196,12 @@ export class Game {
         this.removeTestCharacterMenu = installTestCharacterMenu(hudBottom, {
           listCharacters: () => manager.registeredCharacters,
           spawn: (characterId, position) => {
-            const { x, y } = this.resolveSpawnPosition(position);
+            const { x, y, maxRightX } = this.resolveSpawnPosition(position);
             return manager.spawn(characterId, {
               position,
               x,
               y,
+              maxRightX,
               environmentId: this.world?.currentEnvironmentId,
             });
           },
@@ -401,7 +403,14 @@ export class Game {
     if (!this.world) return;
     try {
       const registry = loadCharacterRegistry();
-      this.characterManager = new CharacterManager({ registry, host: this.world.scene.gameLayer });
+      const world = this.world;
+      this.characterManager = new CharacterManager({
+        registry,
+        host: world.scene.gameLayer,
+        // Characters scale with the viewport exactly like the rider, so
+        // relative proportions (person vs rider height H) hold on any screen.
+        getDisplayScale: () => world.scene.safeArea.viewportScale,
+      });
       this.initEncounters(registry);
     } catch (err) {
       console.error('[characters] registry failed to load — running without characters', err);
@@ -426,8 +435,8 @@ export class Game {
     this.characterDevPanel = new CharacterDevPanel(panelEl, {
       listCharacters: () => manager.registeredCharacters,
       spawn: (characterId, position) => {
-        const { x, y } = this.resolveSpawnPosition(position);
-        return manager.spawn(characterId, { position, x, y, environmentId: this.world?.currentEnvironmentId });
+        const { x, y, maxRightX } = this.resolveSpawnPosition(position);
+        return manager.spawn(characterId, { position, x, y, maxRightX, environmentId: this.world?.currentEnvironmentId });
       },
       resolvePosition: (position) => this.resolveSpawnPosition(position),
       sendEvent: (instanceId, eventName) => manager.sendEvent(instanceId, eventName),
@@ -497,34 +506,63 @@ export class Game {
     }
   }
 
-  /** Map a generic spawn position to world coordinates (no character logic). */
-  private resolveSpawnPosition(position: SpawnPosition): { x: number; y: number } {
+  /**
+   * Map a generic spawn position to world coordinates (no character logic).
+   * GROUND_Y lock: every ground position's y is the scene ground baseline
+   * at that x (SceneManager.groundYAt) — the same baseline the rider's
+   * tyre bottoms rest on — so feet/wheels never float or sink, including
+   * on terrain slopes. FRONT_SIDE also carries maxRightX: wide actors
+   * (e.g. a procession team) are shifted left to keep a gap before the
+   * rider's rear tyre.
+   */
+  private resolveSpawnPosition(position: SpawnPosition): { x: number; y: number; maxRightX?: number } {
     const W = this.app.screen.width;
     const H = this.app.screen.height;
-    const groundY = this.world?.scene.groundY() ?? H * 0.8;
-    const riderX = this.world?.scene.riderX() ?? W * 0.78;
+    const scene = this.world?.scene;
+    const groundYAt = (x: number): number => scene?.groundYAt(x) ?? H * 0.8;
+    const riderX = scene?.riderX() ?? W * 0.78;
     switch (position) {
-      case 'FRONT_FAR':
-        return { x: W * 0.12, y: groundY };
-      case 'FRONT_SIDE':
-        return { x: W * 0.35, y: groundY };
-      case 'REAR':
-        return { x: Math.min(W - 40, riderX + 180), y: groundY };
-      case 'LEFT_ROADSIDE':
-        return { x: W * 0.45, y: groundY - 30 };
-      case 'RIGHT_ROADSIDE':
-        return { x: W * 0.85, y: groundY };
-      case 'BACKGROUND':
-        return { x: W * 0.2, y: groundY - 140 };
+      case 'FRONT_FAR': {
+        const x = W * 0.12;
+        return { x, y: groundYAt(x) };
+      }
+      case 'FRONT_SIDE': {
+        const x = W * 0.35;
+        const viewportScale = scene?.safeArea.viewportScale ?? 1;
+        const riderDisplay = this.world?.rider.displayHeight || RIDER_REFERENCE_DISPLAY_HEIGHT * viewportScale;
+        // Rear tyre back edge: riderX + (rearWheel.x - wheelRadius) in
+        // canonical units (-134 - 96 = -230), scaled; keep a 40px gap.
+        const maxRightX = riderX - 230 * (riderDisplay / 460) - 40 * viewportScale;
+        return { x, y: groundYAt(x), maxRightX };
+      }
+      case 'REAR': {
+        const x = Math.min(W - 40, riderX + 180);
+        return { x, y: groundYAt(x) };
+      }
+      case 'LEFT_ROADSIDE': {
+        const x = W * 0.45;
+        return { x, y: groundYAt(x) - 30 };
+      }
+      case 'RIGHT_ROADSIDE': {
+        const x = W * 0.85;
+        return { x, y: groundYAt(x) };
+      }
+      case 'BACKGROUND': {
+        const x = W * 0.2;
+        return { x, y: groundYAt(x) - 140 };
+      }
       case 'SKY':
         return { x: W * 0.5, y: H * 0.25 };
-      case 'SPECIAL_ENTRY':
-        return { x: W * 0.05, y: groundY };
-      default:
-        return { x: riderX + 120, y: groundY };
+      case 'SPECIAL_ENTRY': {
+        const x = W * 0.05;
+        return { x, y: groundYAt(x) };
+      }
+      default: {
+        const x = riderX + 120;
+        return { x, y: groundYAt(x) };
+      }
     }
   }
-
   private onResize = (): void => {
     if (this.resizeTimer) clearTimeout(this.resizeTimer);
     this.resizeTimer = setTimeout(() => this.world?.resize(), 150);

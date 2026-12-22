@@ -55,7 +55,7 @@ export interface EncounterDirectorOptions {
   characters: CharacterManager;
   getFitnessSnapshot: () => FitnessSnapshot;
   getEnvironmentId: () => string;
-  resolvePosition: (position: SpawnPosition) => { x: number; y: number };
+  resolvePosition: (position: SpawnPosition) => { x: number; y: number; maxRightX?: number };
   seed?: number;
   initialDelaySec?: number;
   onEvent?: (event: EncounterEvent) => void;
@@ -72,7 +72,7 @@ export class EncounterDirector {
   private readonly characters: CharacterManager;
   private readonly getFitnessSnapshot: () => FitnessSnapshot;
   private readonly getEnvironmentId: () => string;
-  private readonly resolvePosition: (position: SpawnPosition) => { x: number; y: number };
+  private readonly resolvePosition: (position: SpawnPosition) => { x: number; y: number; maxRightX?: number };
   private readonly difficulty = new AdaptiveDifficulty();
   private readonly scheduler: EncounterScheduler;
   private readonly rng: SeededRng;

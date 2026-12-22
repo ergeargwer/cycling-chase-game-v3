@@ -62,6 +62,11 @@ export class SceneManager {
     return H * ROAD_TOP_RATIO + H * (1 - ROAD_TOP_RATIO) * GROUND_IN_ROAD;
   }
 
+  /**
+   * GROUND_Y: the single road-surface baseline. The rider's tyre bottoms,
+   * character feet and spawn anchors all lock to groundYAt(x) at their own
+   * x, so nothing floats or sinks (terrain slope included).
+   */
   groundYAt(screenX: number): number {
     const progress = progressAtScreenX(screenX, this.app.screen.width, this.riderX(), this.getProgress());
     return this.baseGroundY() - getTerrainHeight(progress) * TERRAIN_MAX_ELEV_PX;

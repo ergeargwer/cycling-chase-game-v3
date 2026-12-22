@@ -64,24 +64,34 @@ const team = this.add.sprite(x, groundY, 'baishatun', 'walk_00')
 
 - 角色定義 `src/config/characters/baishatun-procession.json`：ambient、
   threatLevel 1、cell 924×288（atlas 0.75 倍縮放）、13 幀、12 fps、
-  baselineRatio 0.953（腳底 pivot）、display height 340（人物高度基準，
-  見下段）。腳底 pivot 不變，地面對齊不受影響）
-- **人物高度比率（2026-12-22 用戶指示：「應以人高度評估，不要用隊伍
-  長度評估」）**：先前以隊伍整體佔幅評估，display height 240→200，
-  結果轎班明顯矮於三輪車阿嬤與騎士，過小。改以人物身高為唯一基準：
-  - 遊戲內標準站立人物高約 **225px**（760p 基準）：三輪車阿嬤坐姿
-    人物顯示高約 182px（素材人物約 404/492 × display 222），以坐姿
-    冠頂至腳約為站立身高 85% 換算站立約 214px（長者偏矮）；外送員
-    坐姿約 198px（441/540 × 242）換算站立約 233px；騎士骨架節段
-    （腿 200＋軀幹 87＋頭頸約 95 canonical × 275/460）換算站立約
-    225px。三者平均約 224px，定標準 225px。夜市攤販素材為佔位圖
-    無人物，不列入。
-  - Atlas 人物占比：cell 924×288，內容高 263px（y12–274）；香燈腳
-    人物高 176px（帽頂 y99–腳底 y274）、轎班 168px（y107–274），
-    平均 172px，佔內容高 65.4%。
-  - 反推 display height = 225 × 263 / 172 ≈ 344，取 **340**：轎班
-    人物顯示高約 217px、香燈腳約 228px，符合 225px 標準。隊伍總寬
-    隨之約 1,200px，不作限制（用戶指示）。
+  baselineRatio 0.953（腳底 pivot）、display height 420（比例尺規格，
+  見下段）。
+- **比例尺規格（2026-12-22 用戶明確規格，取代先前 225px 人物標準；
+  用戶指出人工判斷錯誤）**：以騎士渲染高度為基準 **1.0H**（輪胎底部
+  到安全帽頂端）。騎士 display height 275px（760p 基準）、canonical
+  460 單位，實測內容（帽頂 y=-405.7、輪胎底 y=-2.7，零件 alpha 邊界）
+  跨 403 單位，故 **H = 275 × 403/460 ≈ 240.9px**（程式常數
+  `RIDER_RENDERED_HEIGHT_RATIO`、`computeRiderRenderedHeight`）。
+  - 香燈腳／轎班站姿（腳底到帽頂）須為 **1.10H–1.15H**（265–277px）；
+    神轎含轎頂裝飾總高須為 **1.50H–1.60H**（361–385px）。站立者頭部
+    高於騎車彎腰者。
+  - Atlas 量測（cell 924×288，內容 y12–274 高 263px）：人物平均約
+    170px（香燈腳約 171、轎班約 165），神轎約 228px（獅頂 y12 至轎底
+    y240），神轎／人物比 1.34，落在規格允許比值區間
+    （1.50/1.15=1.30 至 1.60/1.10=1.45）內，單一等比例縮放可同時
+    滿足兩組倍率，不需縮小騎士。
+  - display height **420**：內容縮放 420/(288×0.909)=1.604，人物約
+    273px = **1.13H**，神轎約 366px = **1.52H**，雙達標。隊伍總寬約
+    1,420px（760p 基準），完整隊伍無法全置於畫面左側，登場時以
+    maxRightX 夾限右緣與騎士後輪保持 40px 間距，左側自然出畫面，
+    隨護送行進逐漸完整入鏡。
+  - **Viewport 同步縮放**：角色 display height 為 760p 基準值，spawn 時
+    以場景 viewportScale 等比例縮放（與騎士同一縮放），比例在任何
+    螢幕尺寸不變。先前角色固定像素、騎士隨 viewport 放大，是 iPad 上
+    轎班相對過小的根源。
+  - **GROUND_Y 對齊**：騎士輪胎底、轎班鞋底、香燈腳鞋底全鎖定
+    `SceneManager.groundYAt(x)` 同一地面基準線（各依自身 x 的地形高度）；
+    騎士輪胎貼圖內縮造成的 2.7 canonical 單位浮空已在 rig 內補正。
 - 行為 `behaviors/baishatun-procession.json`：ENTERING→ESCORT→PEAK→
   RECOVERY→EXITING，全程 `run` 動畫，無 attack（非敵對護送）
 - Encounter `src/config/encounters/baishatun-escort.json`：ambient 型、
