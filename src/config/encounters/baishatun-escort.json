@@ -1,0 +1,55 @@
+{
+ "characters": [
+  "baishatun-procession"
+ ],
+ "cooldownSec": 120,
+ "description": "非敵對護送型遭遇：繞境隊伍以 4.5 km/h 行進（動畫 12 fps，fps=12×(v/4.5)），玩家約 55% FTP 與隊伍同速、80% FTP 以上超越、40% FTP 以下被拉開（功率錨點為起始值，待實機校準；現行行為系統為腳本相對位移）。文化敬意：護送而非追逐，無攻擊動作。",
+ "duration": {
+  "maxSec": 24,
+  "minSec": 16
+ },
+ "eligibility": {
+  "allowedPhases": [
+   "CALM",
+   "RECOVERY"
+  ],
+  "maxDifficulty": 5,
+  "minDifficulty": 1,
+  "minSessionSec": 60
+ },
+ "environments": [
+  "grandma",
+  "foodpanda",
+  "jiangshi"
+ ],
+ "exitConditions": [
+  "durationElapsed",
+  "allCharactersExited"
+ ],
+ "id": "baishatun-escort",
+ "intensity": {
+  "base": 1,
+  "peak": 2,
+  "rampSec": 6
+ },
+ "name": "白沙屯繞境護送",
+ "spawnPlan": [
+  {
+   "characterId": "baishatun-procession",
+   "delaySec": 0,
+   "position": "FRONT_SIDE"
+  }
+ ],
+ "tags": [
+  "ambient",
+  "escort",
+  "blessing",
+  "special"
+ ],
+ "type": "ambient",
+ "warning": {
+  "leadSec": 0,
+  "required": false
+ },
+ "weight": 2
+}

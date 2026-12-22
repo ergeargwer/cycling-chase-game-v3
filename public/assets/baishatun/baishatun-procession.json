@@ -1,0 +1,327 @@
+{
+ "frames": {
+  "walk_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_01": {
+   "frame": {
+    "x": 1232,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_02": {
+   "frame": {
+    "x": 2464,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_03": {
+   "frame": {
+    "x": 3696,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_04": {
+   "frame": {
+    "x": 0,
+    "y": 384,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_05": {
+   "frame": {
+    "x": 1232,
+    "y": 384,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_06": {
+   "frame": {
+    "x": 2464,
+    "y": 384,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_07": {
+   "frame": {
+    "x": 3696,
+    "y": 384,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_08": {
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_09": {
+   "frame": {
+    "x": 1232,
+    "y": 768,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_10": {
+   "frame": {
+    "x": 2464,
+    "y": 768,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_11": {
+   "frame": {
+    "x": 3696,
+    "y": 768,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "walk_12": {
+   "frame": {
+    "x": 0,
+    "y": 1152,
+    "w": 1232,
+    "h": 384
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 384
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 384
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  }
+ },
+ "meta": {
+  "app": "Mia pipeline",
+  "version": "1.0",
+  "image": "baishatun-procession.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4928,
+   "h": 1536
+  },
+  "scale": "1"
+ }
+}
