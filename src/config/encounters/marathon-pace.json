@@ -1,0 +1,55 @@
+{
+ "characters": [
+  "marathon-crowd"
+ ],
+ "cooldownSec": 120,
+ "description": "非敵對配速型遭遇：路跑人群以約10.5 km/h（2:00配速氣球，動畫12fps）行進，玩家跟上配速團或超越。現行行為系統為腳本相對位移，功率錨點待實機校準。無攻擊動作。",
+ "duration": {
+  "maxSec": 24,
+  "minSec": 16
+ },
+ "eligibility": {
+  "allowedPhases": [
+   "CALM",
+   "RECOVERY"
+  ],
+  "maxDifficulty": 5,
+  "minDifficulty": 1,
+  "minSessionSec": 60
+ },
+ "environments": [
+  "grandma",
+  "foodpanda",
+  "jiangshi"
+ ],
+ "exitConditions": [
+  "durationElapsed",
+  "allCharactersExited"
+ ],
+ "id": "marathon-pace",
+ "intensity": {
+  "base": 1,
+  "peak": 2,
+  "rampSec": 6
+ },
+ "name": "路跑配速人群",
+ "spawnPlan": [
+  {
+   "characterId": "marathon-crowd",
+   "delaySec": 0,
+   "position": "FRONT_SIDE"
+  }
+ ],
+ "tags": [
+  "ambient",
+  "escort",
+  "running",
+  "special"
+ ],
+ "type": "ambient",
+ "warning": {
+  "leadSec": 0,
+  "required": false
+ },
+ "weight": 2
+}

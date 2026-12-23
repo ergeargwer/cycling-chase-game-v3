@@ -1,0 +1,252 @@
+{
+ "frames": {
+  "run_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_01": {
+   "frame": {
+    "x": 1232,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_02": {
+   "frame": {
+    "x": 2464,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_03": {
+   "frame": {
+    "x": 3696,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_04": {
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_05": {
+   "frame": {
+    "x": 1232,
+    "y": 480,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_06": {
+   "frame": {
+    "x": 2464,
+    "y": 480,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_07": {
+   "frame": {
+    "x": 3696,
+    "y": 480,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_08": {
+   "frame": {
+    "x": 0,
+    "y": 960,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  },
+  "run_09": {
+   "frame": {
+    "x": 1232,
+    "y": 960,
+    "w": 1232,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1232,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 1232,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.975
+   }
+  }
+ },
+ "meta": {
+  "image": "marathon-crowd.png",
+  "size": {
+   "w": 4928,
+   "h": 1440
+  },
+  "scale": "1"
+ }
+}
